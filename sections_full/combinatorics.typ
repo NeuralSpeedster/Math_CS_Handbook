@@ -43,6 +43,14 @@
 
 #pagebreak()
 
+#include "../combinatorics/symbolic_method.typ"
+
+#pagebreak()
+
+#include "../combinatorics/lagrange_inversion.typ"
+
+#pagebreak()
+
 #include "../combinatorics/graphs_base.typ"
 
 #pagebreak()
