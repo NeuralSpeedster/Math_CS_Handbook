@@ -67,6 +67,10 @@
 
 #pagebreak()
 
+#include "../calculus/complex_logarithm.typ"
+
+#pagebreak()
+
 #include "../calculus/complex_integrals.typ"
 
 #pagebreak()
@@ -79,7 +83,19 @@
 
 #pagebreak()
 
+#include "../calculus/residue_applications.typ"
+
+#pagebreak()
+
 #include "../calculus/Furier_analysis.typ"
+
+#pagebreak()
+
+#include "../calculus/fourier_transform.typ"
+
+#pagebreak()
+
+#include "../calculus/laplace_transform.typ"
 
 #pagebreak()
 
