@@ -119,11 +119,11 @@ $
 
 *Частные случаи и следствия:*
 
-+ *Муавр–Лаплас:* $S_n ~ "Bin"(n, p)$, $S_n approx N(n p, n p q)$.
++ *Муавр–Лаплас:* $S_n ~ "Bin"(n, p)$ и $frac(S_n - n p, sqrt(n p q)) arrow.long_d N(0, 1)$.
 + *Пуассон:* $S_n ~ "Pois"(lambda)$ при большом $lambda$ приближается $N(lambda, lambda)$ (и это видно из ЦПТ для суммы независимых пуассоновских).
 + *Оценка скорости сходимости (Берри–Эссеен):* если $EE abs(X_1 - mu)^3 < oo$, то
   $ sup_x abs(pp((S_n - n mu)\/(sigma sqrt(n)) <= x) - Phi(x)) <= frac(C EE abs(X_1 - mu)^3, sigma^3 sqrt(n)), quad C <= 0.7915. $
-+ *Локальная предельная теорема:* для решётчатых распределений с достаточной гладкостью $pp(S_n = k) approx (1\/(sigma sqrt(2 pi n))) exp(-(k - n mu)^2\/(2 n sigma^2))$.
++ *Локальная предельная теорема:* для решётчатых распределений с достаточной гладкостью $pp(S_n = k) tilde.op frac(1, sigma sqrt(2 pi n)) exp(-frac((k - n mu)^2, 2 n sigma^2))$.
 + *Многомерная ЦПТ:* если $X_i in RR^d$ независимы, одинаково распределены с вектором средних $mu$ и ковариационной матрицей $Sigma$, то $(S_n - n mu)\/sqrt(n) arrow.long_d N(0, Sigma)$.
 + *Дельта-метод:* если $sqrt(n)(overline(X)_n - mu) arrow.long_d N(0, sigma^2)$ и $g$ дифференцируема в $mu$, то $sqrt(n)(g(overline(X)_n) - g(mu)) arrow.long_d N(0, (g'(mu))^2 sigma^2)$.
 
@@ -136,10 +136,12 @@ $
 
 === Формула Стирлинга
 
+Запись $a_n tilde.op b_n$ означает асимптотическую эквивалентность: $lim_(n -> oo) a_n \/ b_n = 1$.
+
 $
-  n! = sqrt(2 pi n) (n\/e)^n e^(theta_n), quad 0 < theta_n < frac(1, 12 n); quad n! approx sqrt(2 pi n) (n\/e)^n.
+  n! = sqrt(2 pi n) (n\/e)^n e^(theta_n), quad 0 < theta_n < frac(1, 12 n); quad n! tilde.op sqrt(2 pi n) (n\/e)^n.
 $
-Выводится из интеграла $n! = integral_0^infinity x^n e^(-x) d x$: после замены $x = n + t sqrt(n)$ показатель становится $n ln n - n - t^2\/2 + dots$, интеграл превращается в гауссов и даёт $sqrt(2 pi n)(n\/e)^n$. Используется в локальной теореме Муавра–Лапласа и в оценках биномиальных коэффициентов: $C_(2n)^n approx 4^n \/ sqrt(pi n)$.
+Выводится из интеграла $n! = integral_0^infinity x^n e^(-x) d x$: после замены $x = n + t sqrt(n)$ показатель становится $n ln n - n - t^2\/2 + dots$, интеграл превращается в гауссов и даёт $sqrt(2 pi n)(n\/e)^n$. Используется в локальной теореме Муавра–Лапласа и в оценках биномиальных коэффициентов: $C_(2n)^n tilde.op 4^n \/ sqrt(pi n)$.
 
 === Что помнить
 

@@ -1,0 +1,7 @@
+PASS  binsearch: lower/upper bound + binary search on answer
+PASS  sorting: merge / quick / counting
+PASS  dsu: union + path compression
+PASS  heap: build + push + pop
+PASS  dijkstra: vs Floyd (random graphs)
+PASS  number_theory: gcd/egcd/sieve
+6/6 tests passed

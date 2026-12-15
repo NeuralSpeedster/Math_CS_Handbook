@@ -58,3 +58,11 @@
 #pagebreak()
 
 #include "../algorithms/number_theory.typ"
+
+#pagebreak()
+
+#include "../algorithms/sums_generating.typ"
+
+#pagebreak()
+
+#include "../algorithms/implementations.typ"

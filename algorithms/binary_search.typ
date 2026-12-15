@@ -49,3 +49,7 @@ fun right_binary_search(l, r, check, checkparams):
 ```
 
 На практике, лучше проверять реализацию бинпоиска на 2-х числах!
+
+=== Реализация
+
+#codecard("algorithms/code/binary_search.py")

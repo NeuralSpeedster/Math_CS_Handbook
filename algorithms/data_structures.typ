@@ -113,4 +113,8 @@ _Сложность:_ с обеими эвристиками $O(alpha(n))$ на 
 + Зачем в DSU обе эвристики и какая от них сложность.
 + Чем `map` отличается от `unordered_map` двумя-тремя признаками.
 
+=== Реализации
 
+#codecard("algorithms/code/heap.py")
+
+#codecard("algorithms/code/dsu.py")
