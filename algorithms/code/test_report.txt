@@ -4,4 +4,5 @@ PASS  dsu: union + path compression
 PASS  heap: build + push + pop
 PASS  dijkstra: vs Floyd (random graphs)
 PASS  number_theory: gcd/egcd/sieve
-6/6 tests passed
+PASS  graphs: dfs/bfs/components/bipartite/cycles/toposort
+7/7 tests passed

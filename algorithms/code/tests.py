@@ -8,6 +8,7 @@ import dsu
 import heap
 import dijkstra
 import number_theory as nt
+import graphs
 
 results = []
 
@@ -29,6 +30,11 @@ def t_bsearch():
         x = random.randint(-6, 6)
         assert bs.lower_bound(arr, x) == sum(v < x for v in arr)
         assert bs.upper_bound(arr, x) == sum(v <= x for v in arr)
+        res = bs.binary_search(arr, x)
+        assert (res == -1) == (x not in arr)
+        assert res == -1 or arr[res] == x
+    assert bs.binary_search([1, 2, 2, 2, 5, 9], 2) in (1, 2, 3)
+    assert bs.binary_search([1, 2, 2, 2, 5, 9], 4) == -1 and bs.binary_search([], 1) == -1
 
 
 # --- sorting ---
@@ -120,12 +126,51 @@ def t_nt():
     assert nt.tonelli_shanks(3, 7) is None
 
 
+# --- graphs ---
+def t_graphs():
+    n = 7
+    edges = [(0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (3, 5), (4, 5), (5, 6), (1, 4)]
+    g = graphs.to_adjacency(n, edges)
+    assert graphs.to_matrix(3, [(0, 1), (1, 2)]) == [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+    assert graphs.dfs_order(g, 0) == [0, 1, 3, 2, 4, 5, 6]
+    assert graphs.components(g) == [list(range(7))]
+    assert graphs.components(graphs.to_adjacency(4, [(0, 1), (2, 3)])) == [[0, 1], [2, 3]]
+    assert graphs.bfs_dist(g, 0)[0] == [0, 1, 1, 2, 2, 3, 4]
+    assert graphs.bfs_layers(g, 0) == [[0], [1, 2], [3, 4], [5], [6]]
+    ok, col = graphs.is_bipartite(g)
+    assert ok and all(col[u] != col[v] for u, v in edges)
+    assert graphs.has_cycle_undirected(g)
+    assert not graphs.has_cycle_undirected(graphs.to_adjacency(7, [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)]))
+    dag_edges = [(0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (3, 5), (4, 5)]
+    dag = graphs.to_adjacency(6, dag_edges, directed=True)
+    for order in (graphs.toposort_kahn(dag), graphs.toposort_dfs(dag)):
+        assert order is not None and sorted(order) == list(range(6))
+        assert all(order.index(u) < order.index(v) for u, v in dag_edges)
+    cyc = graphs.to_adjacency(4, [(0, 1), (1, 2), (2, 0), (2, 3)], directed=True)
+    assert graphs.has_cycle_directed(cyc)
+    assert not graphs.has_cycle_directed(dag)
+    assert graphs.toposort_kahn(cyc) is None and graphs.toposort_dfs(cyc) is None
+    assert not graphs.is_bipartite(graphs.to_adjacency(3, [(0, 1), (1, 2), (2, 0)]))[0]
+    # случайные DAG: ребра только из ранней вершины в более позднюю по случайной перестановке
+    for _ in range(40):
+        nn = random.randint(1, 8)
+        perm = list(range(nn))
+        random.shuffle(perm)
+        de = [(perm[i], perm[j]) for i in range(nn) for j in range(i + 1, nn) if random.random() < 0.3]
+        dg = graphs.to_adjacency(nn, de, directed=True)
+        order = graphs.toposort_kahn(dg)
+        assert order is not None and all(order.index(u) < order.index(v) for u, v in de)
+        assert not graphs.has_cycle_directed(dg)
+        assert set(graphs.toposort_dfs(dg)) == set(range(nn))
+
+
 check("binsearch: lower/upper bound + binary search on answer", t_bsearch)
 check("sorting: merge / quick / counting", t_sort)
 check("dsu: union + path compression", t_dsu)
 check("heap: build + push + pop", t_heap)
 check("dijkstra: vs Floyd (random graphs)", t_dijkstra)
 check("number_theory: gcd/egcd/sieve", t_nt)
+check("graphs: dfs/bfs/components/bipartite/cycles/toposort", t_graphs)
 
 with open("test_report.txt", "w", encoding="utf-8") as f:
     for r in results:
