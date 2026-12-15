@@ -27,4 +27,34 @@
 
 #include "../algorithms/graph_algo_base.typ"
 
+#pagebreak()
 
+#include "../algorithms/sorting.typ"
+
+#pagebreak()
+
+#include "../algorithms/data_structures.typ"
+
+#pagebreak()
+
+#include "../algorithms/two_pointers_prefix.typ"
+
+#pagebreak()
+
+#include "../algorithms/trees.typ"
+
+#pagebreak()
+
+#include "../algorithms/greedy.typ"
+
+#pagebreak()
+
+#include "../algorithms/shortest_paths.typ"
+
+#pagebreak()
+
+#include "../algorithms/strings.typ"
+
+#pagebreak()
+
+#include "../algorithms/number_theory.typ"
