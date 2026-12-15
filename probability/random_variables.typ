@@ -42,7 +42,7 @@ $
 
 *Биномиальное.* $xi ~ op("Bin")(n, p)$ — число успехов в $n$ испытаниях Бернулли:
 $
-  pp(xi = k) = C_n^k p^k (1-p)^(n-k), quad k = 0, 1, dots, n; quad EE xi = n p, quad DD xi = n p (1-p).
+  pp(xi = k) = binom(n, k) p^k (1-p)^(n-k), quad k = 0, 1, dots, n; quad EE xi = n p, quad DD xi = n p (1-p).
 $
 Проверка суммы: $sum_k pp(xi = k) = (p + q)^n = 1$. *Складываемость:* $xi ~ "Bin"(n, p)$ и $eta ~ "Bin"(m, p)$ независимы ⇒ $xi + eta ~ "Bin"(n + m, p)$ (через ПФ, см. главу о числовых характеристиках).
 
@@ -60,10 +60,10 @@ $
 
 *Гипергеометрическое.* В урне $a$ белых и $b$ чёрных, тянем $n$ без возвращения, $xi$ — число белых:
 $
-  pp(xi = k) = frac(C_a^k C_b^(n-k), C_(a+b)^n); quad EE xi = n frac(a, a+b), quad DD xi = n frac(a, b) frac(a+b-n, (a+b)^2 (a+b-1)).
+  pp(xi = k) = frac(binom(a, k) binom(b, n-k), binom(a+b, n)); quad EE xi = n frac(a, a+b), quad DD xi = n frac(a, b) frac(a+b-n, (a+b)^2 (a+b-1)).
 $
 
-*Отрицательное биномиальное.* Число испытаний до $r$-го успеха: $pp(xi = k) = C_(k-1)^(r-1) p^r (1-p)^(k-r)$, $k >= r$.
+*Отрицательное биномиальное.* Число испытаний до $r$-го успеха: $pp(xi = k) = binom(k-1, r-1) p^r (1-p)^(k-r)$, $k >= r$.
 
 === Абсолютно непрерывные случайные величины
 

@@ -38,7 +38,7 @@ $
 $
 эту сумму можно переписать так
 $
-  sum_(beta_1=0)^1 ... sum_(beta_s=0)^1 mu(p_1^(beta_1) dot ... dot p_s^(beta_s)) = C_s^0 + (-1) dot C_s^1 + C_s^2 + ... + (-1)^s C_s^s = 0.
+  sum_(beta_1=0)^1 ... sum_(beta_s=0)^1 mu(p_1^(beta_1) dot ... dot p_s^(beta_s)) = binom(s, 0) + (-1) dot binom(s, 1) + binom(s, 2) + ... + (-1)^s binom(s, s) = 0.
 $
 
 === Формула обращения Мёбиуса
@@ -174,11 +174,11 @@ _Доказательство._ $square$ Индукция по величине 
       )
       mu(p_1^beta_1 dot ... dot p_s^beta_s)
       =
-      - (C_s^0 - C_s^1 + ... \ ...+ (-1)^(s-1) C_s^(s-1))
+      - (binom(s, 0) - binom(s, 1) + ... \ ...+ (-1)^(s-1) binom(s, s-1))
       =
-      - (-(-1)^s C_s^s) = (-1)^s = mu(y/x).
+      - (-(-1)^s binom(s, s)) = (-1)^s = mu(y/x).
     $<generalized_mob_proof>
-  + Если $exists i: alpha_i >= 2$, то в суммировани в выкладке (@generalized_mob_proof) появляется $(-1)^s C_s^s$, из-за чего сумма равна нулю, что и есть $mu(y/x)$.
+  + Если $exists i: alpha_i >= 2$, то в суммировани в выкладке (@generalized_mob_proof) появляется $(-1)^s binom(s, s)$, из-за чего сумма равна нулю, что и есть $mu(y/x)$.
 $square.filled$
 
 === Обращение Мёбиуса на ЧУМе
@@ -303,9 +303,9 @@ _Доказательство леммы._ $square$ Докажем индукц�
   Поэтому 
   $
     mu(I', I) = - sum_(I' subset.eq J subset I) (-1)^(abs(J) - abs(I')) = - sum_(k = abs(I'))^(abs(J)-1)
-    (-1)^(k - abs(I')) dot C_(abs(I) - abs(I'))^(k - abs(I')) = \
+    (-1)^(k - abs(I')) dot binom(abs(I) - abs(I'), k - abs(I')) = \
     =
-    - sum_(l=0)^(abs(I) - abs(I') - 1) (-1)^l dot C_(abs(I) - abs(I'))^l = - (- (-1)^(abs(I) - abs(I'))) = (-1)^(abs(I) - abs(I')). space square.filled
+    - sum_(l=0)^(abs(I) - abs(I') - 1) (-1)^l dot binom(abs(I) - abs(I'), l) = - (- (-1)^(abs(I) - abs(I'))) = (-1)^(abs(I) - abs(I')). space square.filled
   $
 
 

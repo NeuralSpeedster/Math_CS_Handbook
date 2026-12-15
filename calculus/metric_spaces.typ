@@ -113,23 +113,23 @@ _Пример._ Пространство $C[a, b]$ с $sup$-метрикой($rh
 ]
 _Доказательство._ $square$ Докажем для $[0, 1]$ и сделаем преобразование $x = a + (b-a)t$. Для каждой $f in C[0, 1]$ определим полином Бернштейна:
 $
-  B_n (f; x) := sum_(k=0)^n f(k/n) C_n^k  x^k (1-x)^(n-k).
+  B_n (f; x) := sum_(k=0)^n f(k/n) binom(n, k)  x^k (1-x)^(n-k).
 $
 И ещё рассмотрим производящую функцию для биномиального распределения: $G(t) := (1 - x + x t)^n$.
 
 + Подставляя $t=1$, а также находя $G'(1)$ и $G''(1)$, можно получить следующие тождества, известные из теории вероятностей:
 
-  - $limits(sum)_(k=0)^n C_n^k x^k (1-x)^(n-k) = 1$
+  - $limits(sum)_(k=0)^n binom(n, k) x^k (1-x)^(n-k) = 1$
 
-  - $limits(sum)_(k=0)^n k C_n^k x^k (1-x)^(n-k) = n x$
+  - $limits(sum)_(k=0)^n k binom(n, k) x^k (1-x)^(n-k) = n x$
 
-  - $limits(sum)_(k=0)^n k(k-1) C_n^k x^k (1-x)^(n-k) = n(n-1)x^2$
+  - $limits(sum)_(k=0)^n k(k-1) binom(n, k) x^k (1-x)^(n-k) = n(n-1)x^2$
 
-  - $limits(sum)_(k=0)^n (k - n x)^2 C_n^k x^k (1-x)^(n-k) = n x (1-x)$
+  - $limits(sum)_(k=0)^n (k - n x)^2 binom(n, k) x^k (1-x)^(n-k) = n x (1-x)$
 
 + Теперь оценим $|B_n (f; x) - f(x)|$. Пусть $x in [0, 1]$.
   $
-    B(f; x) - f(x) = sum_(k=0)^n (f(k/n) - f(x)) C_n^k x^k (1-x)^(n-k).
+    B(f; x) - f(x) = sum_(k=0)^n (f(k/n) - f(x)) binom(n, k) x^k (1-x)^(n-k).
   $
   Пусть $delta > 0$ и 
   $
@@ -137,26 +137,26 @@ $
   $
   Тогда
   $
-    abs(B_n (f; x) - f(x)) <= sum_(k in A) |f(k/n) - f(x)| C_n^k x^k (1-x)^(n-k) + \
-    + sum_(k in B) |f(k/n) - f(x)| C_n^k x^k (1-x)^(n-k).
+    abs(B_n (f; x) - f(x)) <= sum_(k in A) |f(k/n) - f(x)| binom(n, k) x^k (1-x)^(n-k) + \
+    + sum_(k in B) |f(k/n) - f(x)| binom(n, k) x^k (1-x)^(n-k).
   $
 
 + Оценим слагаемые для $k in A$. Из равномерной непрерывности функции $f$ следует, что существует $delta > 0$, такое что для всех $t, s in [0, 1]$ при $|t - s| < delta$ выполняется неравенство $|f(t) - f(s)| < epsilon$. Поэтому для всех $k in A$ выполняется неравенство $|f(k/n) - f(x)| < epsilon$. Поэтому
   $
-    sum_(k in A) |f(k/n) - f(x)| C_n^k x^k (1-x)^(n-k) < epsilon sum_(k in A) C_n^k x^k (1-x)^(n-k) <= epsilon.
+    sum_(k in A) |f(k/n) - f(x)| binom(n, k) x^k (1-x)^(n-k) < epsilon sum_(k in A) binom(n, k) x^k (1-x)^(n-k) <= epsilon.
   $
 
 + Оценим слагаемые для $k in B$. Поскольку $f$ непрерывная функция на отрезке, то она ограничена. Поэтому существует $M > 0$, такое что для всех $t in [0, 1]$ выполняется неравенство $|f(t)| <= M$. Поэтому для всех $k in B$ выполняется неравенство $|f(k/n) - f(x)| < 2M$. Поэтому
   $
-    sum_(k in B) |f(k/n) - f(x)| C_n^k x^k (1-x)^(n-k) < 2M sum_(k in B) C_n^k x^k (1-x)^(n-k).
+    sum_(k in B) |f(k/n) - f(x)| binom(n, k) x^k (1-x)^(n-k) < 2M sum_(k in B) binom(n, k) x^k (1-x)^(n-k).
   $
   Эту сумму оценим с помощью неравенства Чебышёва для биномиального распределения. Пусть $xi$ --- биномиальная случайная величина с параметрами $n$ и $x$. Тогда
   $
-  sum_(k in B) C_n^k x^k (1-x)^(n-k) = P(|xi - n x| >= n delta) <= (DD [xi]) / (n^2 delta^2) = (x (1-x)) / (n delta^2) <= 1/(4 n delta^2).
+  sum_(k in B) binom(n, k) x^k (1-x)^(n-k) = P(|xi - n x| >= n delta) <= (DD [xi]) / (n^2 delta^2) = (x (1-x)) / (n delta^2) <= 1/(4 n delta^2).
   $
 Таким образом,
   $
-    sum_(k in B) |f(k/n) - f(x)| C_n^k x^k (1-x)^(n-k) <= (2M) / (4 n delta^2) = M / (2 n delta^2).
+    sum_(k in B) |f(k/n) - f(x)| binom(n, k) x^k (1-x)^(n-k) <= (2M) / (4 n delta^2) = M / (2 n delta^2).
   $
 
 + Итак, для всех $x in [0, 1]$ выполняется неравенство(выбирая $delta$ в зависимости от $epsilon$ из условия равномерной непрерывности функции $f$):
