@@ -6,8 +6,9 @@
 #counter(page).display("1")
 ]
 )
-= Алгоритмы и структуры данных && программирование
+= Алгоритмы и структуры данных
 
+#pagebreak()
 
 #include "../algorithms/base.typ"
 
