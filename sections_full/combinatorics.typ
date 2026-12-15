@@ -35,6 +35,10 @@
 
 #pagebreak()
 
+#include "../combinatorics/sum_calculus.typ"
+
+#pagebreak()
+
 #include "../combinatorics/linear_recurrences.typ"
 
 #pagebreak()
