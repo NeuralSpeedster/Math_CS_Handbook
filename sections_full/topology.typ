@@ -14,6 +14,17 @@
 
 #pagebreak()
 
+#include "../topology/algebraic_geometry.typ"
+
+#pagebreak()
+
+#include "../topology/projective-spaces.typ"
+
+#pagebreak()
+
+#include "../topology/quadrics.typ"
+
+#pagebreak()
 
 #include "../topology/introduction.typ"
 

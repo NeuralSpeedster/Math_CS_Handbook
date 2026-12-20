@@ -78,5 +78,18 @@
 
 #include "../algebra/tensors.typ"
 
+#pagebreak()
 
+#include "../algebra/courant_fischer.typ"
 
+#pagebreak()
+
+#include "../algebra/lie_algebras.typ"
+
+#pagebreak()
+
+#include "../algebra/matrix_functions.typ"
+
+#pagebreak()
+
+#include "../algebra/hermite_interpolation.typ"

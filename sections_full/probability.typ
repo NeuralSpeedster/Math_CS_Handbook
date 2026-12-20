@@ -51,3 +51,7 @@
 #pagebreak()
 
 #include "../probability/generating_functions.typ"
+
+#pagebreak()
+
+#include "../probability/characteristic_functions.typ"

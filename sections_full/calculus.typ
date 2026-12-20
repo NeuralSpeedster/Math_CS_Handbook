@@ -45,6 +45,10 @@
 
 #pagebreak()
 
+#include "../calculus/hypergeometric.typ"
+
+#pagebreak()
+
 
 #include "../calculus/integrals_convergence.typ"
 
@@ -87,6 +91,14 @@
 
 #pagebreak()
 
+#include "../calculus/analytic_continuation.typ"
+
+#pagebreak()
+
+#include "../calculus/weierstrass_mittag_leffler.typ"
+
+#pagebreak()
+
 #include "../calculus/Furier_analysis.typ"
 
 #pagebreak()
@@ -96,6 +108,10 @@
 #pagebreak()
 
 #include "../calculus/laplace_transform.typ"
+
+#pagebreak()
+
+#include "../calculus/residue_indefinite.typ"
 
 #pagebreak()
 
