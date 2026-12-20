@@ -16,6 +16,13 @@
 
 #pagebreak()
 
+#include "../calculus/continuity.typ"
+
+#pagebreak()
+
+#include "../calculus/differentiation.typ"
+
+#pagebreak()
 
 #include "../calculus/integration.typ"
 

@@ -1,8 +1,50 @@
 #import "../util.typ": *
 
-== Интегрирование 
+== Интегрирование
 
-Начнём с некоторых полезных тождеств. Далее считаем, что функции интегрируемы на рассматриваемых отрезках.
+Первообразная и определённый интеграл --- два лица одной операции: дифференцирование и интегрирование взаимно обратны (Ньютон---Лейбниц). Ниже собраны рабочие приёмы --- таблица, замена переменной, интегрирование по частям, симметрия, дифференцирование по параметру и вычеты, --- а также олимпиадные трюки, позволяющие считать интегралы без длинных выкладок.
+
+=== Первообразная, таблица и формула Ньютона---Лейбница
+
+_Определение._ Функция $F$ называется *первообразной* $f$ на промежутке $I$, если $F'(x) = f(x)$ для всех $x in I$. Множество всех первообразных $f$ --- это $F + C$ (разность двух первообразных имеет нулевую производную, значит, постоянна на промежутке). Неопределённый интеграл обозначается
+$
+  integral f(x) d x = F(x) + C.
+$
+_Таблица основных интегралов._
+$
+  integral x^alpha d x = frac(x^(alpha + 1), alpha + 1) + C space (alpha != -1), quad integral frac(d x, x) = ln abs(x) + C, quad integral e^x d x = e^x + C, quad integral a^x d x = frac(a^x, ln a) + C,
+$
+$
+  integral sin x d x = -cos x + C, quad integral cos x d x = sin x + C, quad integral frac(d x, 1 + x^2) = arctan x + C, quad integral frac(d x, sqrt(1 - x^2)) = arcsin x + C,
+$
+$
+  integral frac(d x, cos^2 x) = tan x + C, quad integral frac(d x, sin^2 x) = -cot x + C, quad integral frac(d x, x^2 - a^2) = frac(1, 2a) ln abs((x - a)/(x + a)) + C.
+$
+_Формула Ньютона---Лейбница._ Если $f$ непрерывна на $[a, b]$ и $F$ --- её первообразная, то
+$
+  integral_a^b f(x) d x = F(b) - F(a).
+$
+Она следует из теоремы Лагранжа, применённой к функции $Phi(x) = integral_a^x f(t) d t$: $Phi' = f$, поэтому $Phi - F = "const"$.
+
+_Линейная замена._ $integral f(alpha x + beta) d x = frac(1, alpha) F(alpha x + beta) + C$; для определённого интеграла $integral_a^b f(alpha x + beta) d x = frac(1, alpha) integral_(alpha a + beta)^(alpha b + beta) f(u) d u$.
+
+_Интегрирование по частям._ Из правила производной произведения $(u v)' = u' v + u v'$:
+$
+  integral u d v = u v - integral v d u, quad integral_a^b u v' d x = [u v]_a^b - integral_a^b u' v d x.
+$
+Оно применяется, когда производная одного множителя проще его самого: $integral x e^x d x$, $integral ln x d x$, $integral x sin x d x$, $integral arctan x d x$.
+
+_Замена переменной (подстановка)._ Если $x = phi(t)$ --- гладкая монотонная функция на отрезке, то
+$
+  integral_a^b f(x) d x = integral_(phi^(-1)(a))^(phi^(-1)(b)) f(phi(t)) phi'(t) d t.
+$
+Независимо от вида подстановки, нужно помнить о смене пределов и о знаке производной при обратной замене.
+
+_Примеры._ $integral_0^1 x e^x d x = [(x - 1) e^x]_0^1 = 1$ (по частям с $u = x$, $d v = e^x d x$). $integral_0^(pi/2) sin^3 x d x = integral_0^(pi/2) (1 - cos^2 x) sin x d x = [-(cos x) + frac(cos^3 x, 3)]_0^(pi/2) = 2\/3$ (замена $u = cos x$). $integral_0^1 frac(x, 1 + x^2) d x = frac(1,2) ln 2$.
+
+Далее считаем, что функции интегрируемы на рассматриваемых отрезках.
+
+=== Полезные тождества
 
 + Если $f$ нечётна, то $forall a > 0: limits(integral)_(-a)^(a)  f(x) d x = 0$
 
@@ -31,6 +73,68 @@
     limits(integral)_0^(oo) frac(f(a x) - f(b x), x) d x = (f(oo) - f(0)) ln(a/b)
   $
  
+
+=== Олимпиадные приёмы
+
++ *Симметрия.* Если $f$ нечётна, то $integral_(-a)^a f = 0$; если чётна, $integral_(-a)^a f = 2 integral_0^a f$. Более общо: для функции с периодом $T$ интеграл по любому отрезку длины $T$ одинаков; если $f(a - x) = f(x)$, то $integral_0^a f(x) d x = 2 integral_0^(a\/2) f(x) d x$.
++ *Королевская подстановка $x -> a + b - x$:* $integral_a^b f(x) d x = integral_a^b f(a + b - x) d x$ (частный случай линейной замены). Складывая эти равенства, получаем
+  $
+    integral_a^b f(x) d x = frac(1,2) integral_a^b (f(x) + f(a + b - x)) d x,
+  $
+  что упрощает многие интегралы с тригонометрией.
++ *Периодичность и сдвиги.* $integral_0^(2 pi) f(sin x, cos x) d x$: если функция зависит только от $sin^2, cos^2$ или $sin cos$, удобно сдвигать интервал на $pi/2$ и усреднять.
++ *Дифференцирование по параметру.* Если $integral_a^b f(x, alpha) d x$ сходится равномерно по $alpha$ и $f_alpha$ непрерывна, то производная по параметру вносится под знак интеграла; это позволяет вычислять интегралы вида $integral_0^1 frac(x^alpha - 1, ln x) d x$ или $integral_0^oo e^(-t x) sin x\/x d x$.
++ *Трюк с возвращением интеграла.* Для $I = integral_0^(pi\/2) frac(sin x, sin x + cos x) d x$ подстановка $x -> pi\/2 - x$ даёт $I = integral_0^(pi\/2) frac(cos x, sin x + cos x) d x$, откуда $2 I = integral_0^(pi\/2) 1 d x = pi\/2$ и $I = pi\/4$.
+
+_Задача 1._ Вычислить $I = integral_0^(pi\/2) frac(sin x, sin x + cos x) d x$.
+_Решение._ $square$ Сделаем замену $x = pi\/2 - t$: $sin x = cos t$, $cos x = sin t$, $d x = -d t$, пределы меняются местами, и
+$
+  I = integral_0^(pi\/2) frac(cos t, cos t + sin t) d t.
+$
+Складывая с исходным выражением: $2 I = integral_0^(pi\/2) frac(sin x + cos x, sin x + cos x) d x = pi\/2$, то есть $I = pi\/4$. $square.filled$
+
+_Задача 2._ Вычислить $integral_0^pi frac(x sin x, 1 + cos^2 x) d x$.
+_Решение._ $square$ Подстановка $x -> pi - x$ даёт
+$
+  I = integral_0^pi frac((pi - x) sin x, 1 + cos^2 x) d x = pi integral_0^pi frac(sin x, 1 + cos^2 x) d x - I,
+$
+откуда
+$
+  I = frac(pi, 2) integral_0^pi frac(sin x, 1 + cos^2 x) d x.
+$
+Замена $u = cos x$, $d u = -sin x d x$: $integral_0^pi frac(sin x, 1 + cos^2 x) d x = integral_(-1)^1 frac(d u, 1 + u^2) = 2 arctan 1 = pi\/2$. Значит, $I = frac(pi, 2) dot frac(pi, 2) = frac(pi^2, 4)$. $square.filled$
+
+_Задача 3 (интеграл Гаусса)._ Показать, что $integral_(-oo)^(+oo) e^(-x^2) d x = sqrt(pi)$.
+_Решение._ $square$ Обозначим интеграл через $I$. Тогда
+$
+  I^2 = integral_(-oo)^(+oo) integral_(-oo)^(+oo) e^(-(x^2 + y^2)) d x d y = integral_0^(2 pi) integral_0^(+oo) e^(-r^2) r d r d phi = 2 pi dot frac(1,2) = pi,
+$
+где использованы полярные координаты и $I > 0$, поэтому $I = sqrt(pi)$. $square.filled$
+
+_Задача 4 (дробно-линейная подстановка)._ Вычислить $integral_0^1 frac(x^2 + 1, x^4 + 1) d x$.
+_Решение._ $square$ Разделим числитель и знаменатель на $x^2$:
+$
+  integral_0^1 frac(x^2 + 1, x^4 + 1) d x = integral_0^1 frac(1 + 1\/x^2, x^2 + 1\/x^2) d x.
+$
+Положив $u = x - 1\/x$, получаем $d u = (1 + 1\/x^2) d x$, $x^2 + 1\/x^2 = u^2 + 2$; при $x -> 0+$ имеем $u -> -oo$, при $x=1$: $u = 0$. Значит,
+$
+  integral_0^1 frac(x^2 + 1, x^4 + 1) d x = integral_(-oo)^0 frac(d u, u^2 + 2) = frac(1, sqrt(2)) [arctan frac(u, sqrt(2))]_(-oo)^0 = frac(pi, 2 sqrt(2)).
+$
+$square.filled$
+
+_Задача 5 (интеграл Фруллани)._ При $a, b > 0$ и достаточно хорошей $f$ с конечными пределами $f(0)$, $f(oo)$ доказать
+$
+  integral_0^(+oo) frac(f(a x) - f(b x), x) d x = (f(oo) - f(0)) ln frac(b, a).
+$
+_Решение._ $square$ Пусть $f$ гладкая и $f'$ интегрируема. Запишем $f(a x) - f(b x) = -x integral_a^b f'(t x) d t$, поэтому
+$
+  integral_0^(+oo) frac(f(a x) - f(b x), x) d x = -integral_a^b integral_0^(+oo) f'(t x) d x d t.
+$
+Во внутреннем интеграле замена $y = t x$ ($t > 0$) даёт $integral_0^(+oo) f'(y) d y \/ t = (f(oo) - f(0))\/t$. Тогда выражение равно
+$
+  -(f(oo) - f(0)) integral_a^b frac(d t, t) = (f(oo) - f(0)) ln frac(b, a).
+$
+Для общего случая применяется аппроксимация или сглаживание. $square.filled$
 
 === Разложение на простейшие дроби
 
@@ -194,6 +298,26 @@ $
     int_(-oo)^(+oo) (d x) / (x^4 + x^3 + x^2 + x + 1) = (4pi)/5 · sqrt(10 + 2sqrt(5))/4 = (pi sqrt(10 + 2sqrt(5)))/5
   $
 
-  $square.filled$ 
+  $square.filled$
 
+=== Подборка задач
 
+_Вычислить интегралы._
++ $integral_0^1 frac(ln(1 + x), 1 + x^2) d x$. Указание: подстановка $x = tan t$ и симметрия $t -> pi\/4 - t$; ответ $frac(pi, 8) ln 2$.
++ $integral_0^(pi\/2) frac(d x, 1 + tan^alpha x)$ для $alpha in RR$. Ответ: $pi\/4$ (замена $x -> pi\/2 - x$).
++ $integral_0^1 frac(x^4 (1 - x)^4, 1 + x^2) d x$. Ответ: $frac(22, 7) - pi$ (разложение числителя и деление; классический пример).
++ $integral_0^1 frac(ln x, 1 - x) d x = -frac(pi^2, 6)$ (разложение в ряд или дифференцирование бета-функции).
++ $integral_0^(+oo) frac(d x, (1 + x^2)(1 + x^alpha)) = frac(pi, 4)$ для любого $alpha in RR$. Указание: $x -> 1\/x$ и сложение.
++ $integral_0^(+oo) frac(sin x, x) d x = frac(pi, 2)$ (дифференцирование по параметру или вычеты).
++ $integral_0^(2 pi) ln abs(sin x) d x = -2 pi ln 2$; вывести из разложения произведения или из $integral_0^(pi\/2) ln sin x d x$.
++ $integral_0^1 frac(arctan x, x) d x = G$ (постоянная Каталана); доказать сходимость и выразить через ряд $sum (-1)^n\/(2n+1)^2$.
+
+_На доказательство._
++ Доказать, что если $f$ интегрируема на $[a,b]$ и $integral_a^b f(x) g(x) d x = 0$ для всех непрерывных $g$, то $f = 0$ почти всюду (в рамках Римана --- в точках непрерывности).
++ Доказать неравенство Коши---Шварца для интегралов: $(integral_a^b f g)^2 <= integral_a^b f^2 integral_a^b g^2$ (из неотрицательности $integral (f + t g)^2$ как квадратного трёхчлена по $t$).
++ Пусть $f$ непрерывна и периодична с периодом $T$. Доказать, что $integral_a^(a+T) f(x) d x$ не зависит от $a$.
++ Доказать, что $integral_0^1 x^m (1 - x)^n d x = frac(m! n!, (m+n+1)!) $ для целых $m, n >= 0$ (интегрирование по частям или бета-функция).
++ Олимпиадная задача: найти $lim_(n -> oo) n integral_0^1 x^n f(x) d x$ для непрерывной $f$ (ответ: $f(1)$; оценка через $abs(f(x) - f(1))$ и $integral x^n$).
++ Олимпиадная задача: доказать, что $integral_0^(pi\/2) sin^n x d x = integral_0^(pi\/2) cos^n x d x$ и что эта величина убывает с ростом $n$; вывести рекуррентную формулу Валлиса $I_n = frac(n-1, n) I_(n-2)$.
+
+_Ответы к вычислительным задачам._ $frac(pi, 8) ln 2$; $pi\/4$; $frac(22, 7) - pi$; $-pi^2\/6$; $pi\/4$; $pi\/2$; $-2 pi ln 2$; $G$.
