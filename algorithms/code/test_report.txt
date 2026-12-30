@@ -5,4 +5,5 @@ PASS  heap: build + push + pop
 PASS  dijkstra: vs Floyd (random graphs)
 PASS  number_theory: gcd/egcd/sieve
 PASS  graphs: dfs/bfs/components/bipartite/cycles/toposort
-7/7 tests passed
+PASS  scc: tarjan/kosaraju vs reachability (random digraphs)
+8/8 tests passed

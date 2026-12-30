@@ -9,6 +9,7 @@ import heap
 import dijkstra
 import number_theory as nt
 import graphs
+import scc
 
 results = []
 
@@ -164,6 +165,49 @@ def t_graphs():
         assert set(graphs.toposort_dfs(dg)) == set(range(nn))
 
 
+# --- SCC ---
+def t_scc():
+    tri = graphs.to_adjacency(3, [(0, 1), (1, 2), (2, 0)], directed=True)
+    chain = graphs.to_adjacency(3, [(0, 1), (1, 2)], directed=True)
+    two = graphs.to_adjacency(6, [(0, 1), (1, 0), (1, 2), (2, 3), (3, 4), (4, 3), (4, 5)], directed=True)
+    for alg in (scc.scc_tarjan, scc.scc_kosaraju):
+        assert len(set(alg(tri))) == 1
+        assert len(set(alg(chain))) == 3
+        c = alg(two)
+        assert c[0] == c[1] and c[2] != c[0] and c[3] == c[4] and c[5] != c[3]
+    # сравнение с определением: u и v в одной КСС <=> достижимы друг из друга
+    for _ in range(60):
+        n = random.randint(1, 8)
+        ed = [(u, v) for u in range(n) for v in range(n) if u != v and random.random() < 0.25]
+        g = graphs.to_adjacency(n, ed, directed=True)
+        reach = [[False] * n for _ in range(n)]
+        for v in range(n):
+            reach[v][v] = True
+        for u, v in ed:
+            reach[u][v] = True
+        for k in range(n):
+            for i in range(n):
+                for j in range(n):
+                    reach[i][j] = reach[i][j] or (reach[i][k] and reach[k][j])
+        ref = [[u == v or (reach[u][v] and reach[v][u]) for v in range(n)] for u in range(n)]
+        for alg in (scc.scc_tarjan, scc.scc_kosaraju):
+            c = alg(g)
+            for u in range(n):
+                for v in range(n):
+                    assert (c[u] == c[v]) == ref[u][v]
+        # Косарайю нумерует компоненты в топологическом порядке конденсации
+        ck = scc.scc_kosaraju(g)
+        assert all(ck[u] < ck[v] for u, v in ed if ck[u] != ck[v])
+        # конденсация ациклична при любой нумерации
+        for alg in (scc.scc_tarjan, scc.scc_kosaraju):
+            c = alg(g)
+            dag = [[] for _ in range(max(c) + 1)]
+            for u, v in ed:
+                if c[u] != c[v]:
+                    dag[c[u]].append(c[v])
+            assert graphs.toposort_kahn(dag) is not None
+
+
 check("binsearch: lower/upper bound + binary search on answer", t_bsearch)
 check("sorting: merge / quick / counting", t_sort)
 check("dsu: union + path compression", t_dsu)
@@ -171,6 +215,7 @@ check("heap: build + push + pop", t_heap)
 check("dijkstra: vs Floyd (random graphs)", t_dijkstra)
 check("number_theory: gcd/egcd/sieve", t_nt)
 check("graphs: dfs/bfs/components/bipartite/cycles/toposort", t_graphs)
+check("scc: tarjan/kosaraju vs reachability (random digraphs)", t_scc)
 
 with open("test_report.txt", "w", encoding="utf-8") as f:
     for r in results:
